@@ -2,7 +2,7 @@ Here you can find several reasonings to decisions made in the project.
 
 ## Sample Hamster Simulator
 
-The Hamster Simulator is used as the example in this prototype, since it is an open source project where I (Mario) where involved in development.
+The Hamster Simulator is used as the example in this prototype, since it is an open source project where I (Mario) are involved in development.
 In the Hamster Simulator, some ViewModel-based tests were written in the past. These tests are written manually, in a non-MDSD way.
 Since MPS already provides a Java BaseLanguage and the Hamster Simulator has the required architectural pattern for the ViMoTest approach, this is a good example for experimenting the prototype.
 
