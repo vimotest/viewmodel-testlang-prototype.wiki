@@ -1,5 +1,44 @@
 Here you can find several reasonings to decisions made in the project.
 
+## ViewModel Assertion Code Generation
+
+**Alternative A** _Generate rich string-based assertions (internal DSLs)_
+
+Advantages:
+
+* readable generated code
+
+Disadvantages:
+
+* most complex
+* need to find a generic algorithm which generates internal DSLs from MPS, also with arbitrarily complex/nested tables
+
+**Alternative B** _Generate imperative code (no internal DSL)_
+
+Advantages:
+
+* more easy to generate than internal DSLs
+* maybe debugging benefits
+
+Disadvantages:
+
+* increased compile times
+* more difficult to understand generated code
+
+
+**Alternative C** _Generate imperative code with plotted string in testcase comment_
+
+Advantages:
+
+* like Alternative A
+* the generated comment improves understandability of Alternative B
+
+Disadvantages:
+
+* like Alternative B
+* increased effort in generation, since we need to plot arbitrary viewmodels (but we do not need to generate parser logic like in Alternative A)
+
+
 ## Sample Hamster Simulator
 
 The Hamster Simulator is used as the example in this prototype, since it is an open source project where I (Mario) are involved in development.
