@@ -1,5 +1,17 @@
 Here you can find several reasonings to decisions made in the project.
 
+2022-07-18 TODO: Adapt the ADR template
+
+**Title and Decision-ID**
+
+**Status** (proposed, accepted, rejected, superseded by ADR <nr>, deprecated)
+
+**Context** (issue that motivates)
+
+**Rationale**
+
+**Consequences** (impact of decision)
+
 ## ViewModel Assertion Code Generation
 
 **Alternative A** _Generate rich string-based assertions (internal DSLs)_
