@@ -12,6 +12,36 @@ Here you can find several reasonings to decisions made in the project.
 
 **Consequences** (impact of decision)
 
+## ViewComponent Features (2022-09-25)
+
+Context: make features of view components explicit, e.g. if a TextBox supports a text-property or not.
+
+Rationale: with explicit features, we can control in code generation if we want all properties or only a subset in the final view model.
+
+**Alternative A**: Use Interfaces like "IHaveText" and derive the ViewComponent-subconcepts from them
+
+Advantages:
+
+* easy solution
+
+Disadvantages:
+
+* code generation is not that easy to isolate
+* optional features are not that easy to control
+
+**Alternative B**: Use composition nodes like "TextVCFeature" which are children in ViewComponent-subconcepts
+
+Advantages:
+
+* better separation in code generation
+* easier to introduce a default editor
+
+Disadvantages:
+
+* more complex to handle
+
+Decision: Alternative B, since the solution is more flexible and more natural, since features are part of components.
+
 ## ViewModel Assertion Code Generation
 
 **Alternative A** _Generate rich string-based assertions (internal DSLs)_
