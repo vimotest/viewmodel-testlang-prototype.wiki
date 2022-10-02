@@ -17,6 +17,7 @@ Here you can find several reasonings to decisions made in the project.
 Context: when defining a TableComponent, we have a TableRowComponent containing several components (e.g. ImageComponent). While integrating the primary editor is easy by using a RefNodeCell (`%content%`), it is difficult to integrate the inspector of the component here. E.g. for a ImageComponent, the inspector is important to define the image-reference.
 
 Note: similar description of the focus problem: https://mps-support.jetbrains.com/hc/en-us/community/posts/360009391520-Change-focus-when-creating-concepts-with-multiple-editors
+
 Note: workaround which is similar to Alternative C: https://github.com/JetBrains/MPS-extensions/issues/268
 
 **Alternative A**: no special support, use the shortcut Ctrl+Alt+I (or context menu "Inspect node") to switch to the inspector
