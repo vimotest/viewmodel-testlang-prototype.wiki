@@ -53,7 +53,7 @@ Note: workaround which is similar to Alternative C: https://github.com/JetBrains
 * more effort needed to design this
 * increases complexity of ViewComponent definitions
 
-Decision: not made yet, currently trying out Alt. C, since we need to fix the focus jumps.
+Decision: Alternative C, since it provides the best usability. We do assume that extending custom ViewComponents is a) not done very often and b) requires more knowledge about the overall design for the developer who extends this
 
 ## ViewComponent Features (2022-09-25)
 
