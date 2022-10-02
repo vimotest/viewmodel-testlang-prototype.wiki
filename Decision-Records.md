@@ -12,6 +12,45 @@ Here you can find several reasonings to decisions made in the project.
 
 **Consequences** (impact of decision)
 
+## Integrating transitive Inspectors for Tables (2022-10-02)
+
+Context: when defining a TableComponent, we have a TableRowComponent containing several components (e.g. ImageComponent). While integrating the primary editor is easy by using a RefNodeCell (`%content%`), it is difficult to integrate the inspector of the component here. E.g. for a ImageComponent, the inspector is important to define the image-reference.
+
+**Alternative A**: no special support, use the shortcut Ctrl+Alt+I (or context menu "Inspect node") to switch to the inspector
+
+**Advantages**: 
+
+* no special effort
+
+**Disadvantages**: 
+
+* bad user experience, since we cannot expect that every test developer knows this shortcut
+* ugly focus problems, since the primary editor will be shown again when changing the components s.t. the rendered cell changes (e.g. ImageRef-change).
+
+**Alternative B**: Use a special swing JButton to switch to the inspector, which does the same like the context menu. (can be done using the FileEditorManager, finding the current NodeEditorComponent, using getInspector() to get the InspectorEditorComponent, and calling "editNode()" on it)
+
+**Advantages**: 
+
+* better user experience
+
+**Disadvantages**: 
+
+* same ugly behavior regarding focus like Alternative A
+
+**Alternative C**: Extract inspectors in all ViewComponents into editor components and allow reuse by dedicated editor hints
+
+**Advantages**: 
+
+* would allow to embed the inspector-details directly into the inspector of the TableCellComponent
+* no focus problems
+
+**Disadvantages**: 
+
+* more effort needed to design this
+* increases complexity of ViewComponent definitions
+
+Decision: not made yet, currently trying out Alt. C, since we need to fix the focus jumps.
+
 ## ViewComponent Features (2022-09-25)
 
 Context: make features of view components explicit, e.g. if a TextBox supports a text-property or not.
